@@ -90,11 +90,11 @@
   <div class="wrap">
     <span class="badge">Privacy Policy</span>
     <h1>Your data stays<br>yours.</h1>
-    <p class="updated">Last updated: <strong>June 15, 2026</strong></p>
-    <p class="intro">SKYGATE ("the app", "we") is built privacy-first. There is no account, no advertising, and no analytics or tracking SDKs. This policy explains exactly what data the app uses, the limited third parties it talks to, and the data it never collects.</p>
+    <p class="updated">Last updated: <strong>September 28, 2026</strong></p>
+    <p class="intro">SKYGATE ("the app", "we") is built privacy-first. There is no account, no advertising, and no tracking. The iPhone and iPad app contains no analytics SDKs; the Android app's boarding-pass scanner uses Google ML Kit, which sends Google limited diagnostics (see <a href="#android">section 11</a>). This policy explains exactly what data the app uses, the limited third parties it talks to, and the data it never collects. Sections 3 to 10 describe the iPhone and iPad app; section 11 explains where the Android app differs.</p>
 
     <h2>1. Who we are</h2>
-    <p>SKYGATE is an iOS flight-tracking app for iPhone and iPad, published by <strong>Oshi Lab</strong> (bundle identifier <strong>com.skygate.flighttracker</strong>). You can reach us at <a href="mailto:contact@oshi-messenger.com">contact@oshi-messenger.com</a> for any privacy question.</p>
+    <p>SKYGATE is a flight-tracking app for iPhone and iPad (App Store) and Android (Google Play), published by <strong>Oshi Lab</strong> (bundle identifier <strong>com.skygate.flighttracker</strong>). You can reach us at <a href="mailto:support@oshi-messenger.com">support@oshi-messenger.com</a> for any privacy question.</p>
 
     <h2>2. No account, no profile</h2>
     <p>SKYGATE works the moment you open it. <strong>You do not create an account, and we do not ask for your name, email, phone number, or any personal identifier to use the app.</strong> Your tracked flights, settings, and saved boarding passes are stored on your device (and, if you use SkyGroup, see section 6).</p>
@@ -139,12 +139,12 @@
       <ul class="nocollect">
         <li>No account, no name, no email address, no phone number is required or collected by us.</li>
         <li>No advertising identifiers (IDFA) and <strong>no third-party advertising SDKs</strong>.</li>
-        <li>No analytics, behavioral tracking, or usage profiling.</li>
+        <li>No analytics, behavioral tracking, or usage profiling. (On Android, Google ML Kit sends Google limited diagnostics when you use the scanner — see section 11.)</li>
         <li>No selling or sharing of your data with data brokers — ever.</li>
         <li>No cross-app or cross-site tracking of your location.</li>
         <li>No upload of your boarding-pass photos or camera images.</li>
         <li>No access to your contacts, microphone, or browsing history.</li>
-        <li>No payment or card details — purchases are handled entirely by Apple (see section 7).</li>
+        <li>No payment or card details — purchases are handled entirely by Apple (see section 7) or, on Android, by Google Play (section 11).</li>
       </ul>
     </div>
 
@@ -172,15 +172,38 @@
     <p>Your tracked flights, settings, and scanned boarding passes are stored locally on your device and protected by iOS's standard data protection. Requests to third-party APIs are made over encrypted (HTTPS) connections. Because there is no account and we operate no user database, we have no personal profile of you to retain or delete on our servers. To remove all app data, simply delete the app from your device.</p>
 
     <h2>10. Your rights</h2>
-    <p>Depending on where you live (for example under the GDPR or CCPA), you may have rights to access, correct, or delete personal data held about you. Since SKYGATE does not maintain accounts or personal profiles on our servers, the practical way to exercise these rights is to manage permissions in iOS Settings and to delete the app, which removes locally stored data. For any request or question, contact us using the details below.</p>
+    <p>Depending on where you live (for example under the GDPR or CCPA), you may have rights to access, correct, or delete personal data held about you. Since SKYGATE does not maintain accounts or personal profiles on our servers, the practical way to exercise these rights is to manage permissions in your device settings and to delete the app, which removes locally stored data. For any request or question, contact us using the details below.</p>
 
-    <h2>11. Changes to this policy</h2>
+    <h2 id="android">11. SKYGATE for Android</h2>
+    <p>The Android app has the same features and the same principles — no account, no ads, no advertising ID — but it uses different services in a few places. Where this section differs from sections 3 to 10, this section applies to the Android app.</p>
+    <table>
+      <thead><tr><th>Data</th><th>Why</th><th>Where it goes</th></tr></thead>
+      <tbody>
+        <tr><td>Flight number and date, airport code, or aircraft registration you look up</td><td>Schedule, gate, delay, status, airport boards</td><td>Sent over HTTPS to the SKYGATE flight-data server, which fetches the data from AeroDataBox</td></tr>
+        <tr><td>Aircraft ICAO address or callsign</td><td>Live position on the map</td><td>Sent to adsb.lol</td></tr>
+        <tr><td>Departure airport coordinates</td><td>Weather for your flight</td><td>Sent to Open-Meteo</td></tr>
+        <tr><td>Two-letter airline code</td><td>Airline logo</td><td>Sent to pics.avs.io</td></tr>
+        <tr><td>Boarding-pass camera frame or chosen image</td><td>Read the flight details</td><td>Stays on your device (Google ML Kit, on device)</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>Flight-data server.</strong> Lookups go to our own server instead of AviationEdge; it forwards them to AeroDataBox. The request carries a fixed app token that identifies the app, not you. The server keeps flight data for at most seven days to avoid repeat lookups, without any user or device identifier attached. Like any web server it receives your IP address, which it uses to limit the number of requests per minute. Tracked flights are refreshed in the background so alerts can reach you.</li>
+      <li><strong>No location.</strong> The Android app does not request location permission and never reads your location.</li>
+      <li><strong>Boarding passes.</strong> Passes are read on your device with <strong>Google ML Kit</strong> (barcode and text recognition), from the camera or from an image you pick with the Android photo picker. Images are never uploaded. ML Kit sends Google limited diagnostic information — such as device model, OS version, app version, performance metrics and a per-installation identifier — to maintain and improve ML Kit; it does not include your images. See <a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener">Google's ML Kit data disclosure</a>.</li>
+      <li><strong>AI Rescue.</strong> The Android app drafts the complaint email from a local template; no flight data is sent to Anthropic or any AI service.</li>
+      <li><strong>SkyGroup.</strong> A SkyGroup board is shared as a self-contained link that you send yourself through the Android share sheet. It carries only the flights on the board; there is no server or cloud sync.</li>
+      <li><strong>Purchases.</strong> Premium is sold through <strong>Google Play Billing</strong>. We never see your payment details; the app only reads from Google Play whether you own Premium. Manage or cancel your subscription in Google Play → Payments &amp; subscriptions. Google's processing is covered by the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>. Rating prompts use the Google Play In-App Review API.</li>
+      <li><strong>Permissions.</strong> Camera (only when you open the scanner) and notifications (flight alerts and the live flight card). You can revoke them in Android Settings.</li>
+      <li><strong>Storage and backup.</strong> Tracked flights, boarding passes and settings are stored in the app's private storage. If Android backup is turned on, Android may include them in your device backup in your own Google account; we never receive it. Uninstalling the app or clearing its storage removes the data from the device.</li>
+    </ul>
+
+    <h2>12. Changes to this policy</h2>
     <p>We may update this Privacy Policy as the app evolves. Material changes will be reflected here with a new "Last updated" date. Continued use of SKYGATE after an update means you accept the revised policy.</p>
 
-    <h2>12. Contact</h2>
+    <h2>13. Contact</h2>
     <div class="contact-box">
       <p style="margin-bottom:6px;color:#fff;font-weight:700">Questions about your privacy?</p>
-      <p style="margin-bottom:0">Email <a href="mailto:contact@oshi-messenger.com">contact@oshi-messenger.com</a> and we'll get back to you, typically within 2–3 business days.</p>
+      <p style="margin-bottom:0">Email <a href="mailto:support@oshi-messenger.com">support@oshi-messenger.com</a> and we'll get back to you, typically within 2–3 business days.</p>
     </div>
   </div>
 </main>
@@ -193,7 +216,7 @@
       <a href="support.html">Support</a>
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
-      <a href="mailto:contact@oshi-messenger.com">Contact</a>
+      <a href="mailto:support@oshi-messenger.com">Contact</a>
     </div>
   </div>
   <div class="copy">© 2026 SKYGATE · Oshi Lab. All rights reserved.</div>
